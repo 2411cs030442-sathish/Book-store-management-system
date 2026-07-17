@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BookNest | Store Management</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="login-screen hidden" id="loginScreen">
+    <section class="login-card">
+      <div class="login-logo"><span>BN</span></div>
+      <p class="eyebrow">BOOKNEST MANAGEMENT</p><h1>Welcome back</h1><p>Sign in to manage your bookstore.</p>
+      <form id="loginForm"><label>Email address<input id="loginEmail" type="email" required autocomplete="username" placeholder="you@booknest.com"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label><p class="form-error hidden" id="loginError"></p><button class="primary-button" type="submit">Sign in to dashboard</button></form>
+    </section>
+  </div>
+
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-symbol">B</span><span>book<span>nest</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="#inventory"><b>01</b> Inventory</a>
+      <a class="nav-link" href="#sales"><b>02</b> Sales</a>
+      <a class="nav-link" href="#suppliers"><b>03</b> Suppliers</a>
+      <a class="nav-link hidden" href="#users" id="adminNav"><b>04</b> Team access</a>
+    </nav>
+    <div class="account-panel"><div class="avatar" id="signedInAs">B</div><div><strong id="accountName">BookNest user</strong><small id="signedInRole">Loading account...</small></div><button class="logout-button" id="logoutButton">Sign out</button></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div><p class="eyebrow">STORE CONTROL CENTER</p><h1>Good to see you.</h1><p class="subtitle">Your catalog, sales activity, and stock status — all in one place.</p></div><button class="primary-button" id="openAdd">Add new book <span>+</span></button></header>
+
+    <section class="metrics" aria-label="Store summary">
+      <article><span class="metric-label">CATALOG</span><strong id="totalTitles">0</strong><p>titles in your collection</p></article>
+      <article><span class="metric-label">TODAY'S REVENUE</span><strong id="todayRevenue">₹0.00</strong><p id="saleCount">0 sales recorded</p></article>
+      <article class="alert-metric"><span class="metric-label">NEEDS ATTENTION</span><strong id="lowStock">0</strong><p>titles are low in stock</p></article>
+    </section>
+
+    <section class="content-card inventory-card" id="inventory">
+      <div class="section-heading"><div><p class="eyebrow">CATALOG</p><h2>Book inventory</h2><p id="bookCount">Loading your catalog…</p></div><label class="search"><span>Search</span><input id="searchInput" type="search" placeholder="Title or author"></label></div>
+      <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>CATEGORY / ISBN</th><th>PRICE</th><th>STOCK</th><th></th></tr></thead><tbody id="booksTable"></tbody></table></div>
+      <div class="empty-state hidden" id="emptyState"><span>YOUR SHELF IS EMPTY</span><h3>Add your first book</h3><p>Start by adding a title to your inventory.</p><button class="primary-button" id="emptyAdd">Add a book</button></div>
+    </section>
+
+    <section class="operation-grid">
+      <section class="content-card operation-card" id="sales"><div class="section-heading"><div><p class="eyebrow">CHECKOUT</p><h2>Sales desk</h2><p>Record a purchase and update stock automatically.</p></div></div><form id="saleForm" class="panel-form"><div class="form-row"><label>Customer name<input id="customerName" placeholder="Walk-in customer"></label><label>Customer email<input id="customerEmail" type="email" placeholder="Optional"></label></div><div class="form-row"><label>Book<select id="saleBook" required></select></label><label>Quantity<input id="saleQuantity" type="number" min="1" value="1" required></label></div><button class="primary-button" type="submit">Complete sale</button></form><div class="activity"><span>RECENT SALES</span><div id="recentSales"></div></div></section>
+      <section class="content-card operation-card" id="suppliers"><div class="section-heading"><div><p class="eyebrow">RESTOCKING</p><h2>Supplier directory</h2><p>Keep supplier contacts ready for low-stock titles.</p></div></div><form id="supplierForm" class="panel-form"><label>Supplier name<input id="supplierName" required placeholder="Supplier or distributor"></label><div class="form-row"><label>Contact person<input id="supplierContact" placeholder="Optional"></label><label>Phone<input id="supplierPhone" placeholder="Optional"></label></div><label>Email<input id="supplierEmail" type="email" placeholder="Optional"></label><button class="primary-button" type="submit">Save supplier</button></form><div class="activity"><span>SUPPLIER CONTACTS</span><div id="supplierList"></div></div></section>
+    </section>
+
+    <section class="content-card operation-card hidden" id="users"><div class="section-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2>Team access</h2><p>Create staff accounts and manage access.</p></div></div><form id="userForm" class="panel-form"><div class="form-row"><label>Full name<input id="userName" required maxlength="100"></label><label>Email<input id="userEmail" required type="email"></label></div><div class="form-row"><label>Temporary password<input id="userPassword" required type="password" minlength="12" autocomplete="new-password"></label><label>Role<select id="userRole" required><option value="STAFF">Staff</option><option value="ADMIN">Administrator</option></select></label></div><button class="primary-button" type="submit">Create account</button></form><div class="activity" id="userList"></div></section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal"><section class="modal"><button class="close" id="closeModal" aria-label="Close">×</button><p class="eyebrow">CATALOG EDITOR</p><h2 id="modalTitle">Add a new book</h2><form id="bookForm"><input type="hidden" id="bookId"><div class="form-row"><label>Book title<input id="title" required maxlength="150" placeholder="Book title"></label><label>Author<input id="author" required maxlength="100" placeholder="Author name"></label></div><div class="form-row"><label>Price (₹)<input id="price" type="number" required min="0.01" step="0.01" placeholder="0.00"></label><label>Stock quantity<input id="stockQuantity" type="number" required min="0" placeholder="0"></label></div><div class="form-row"><label>Category<input id="category" placeholder="Fiction, Education…"></label><label>ISBN<input id="isbn" placeholder="978-…"></label></div><label>Publisher<input id="publisher" placeholder="Publisher name"></label><div class="form-row"><label>Supplier<input id="bookSupplier" placeholder="Supplier name"></label><label>Cover image URL<input id="coverImageUrl" placeholder="Optional"></label></div><p class="form-error hidden" id="formError"></p><div class="form-actions"><button class="secondary-button" type="button" id="cancelForm">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save book</button></div></form></section></div>
+  <div class="toast hidden" id="toast"></div><script src="/app.js"></script>
+</body></html>
